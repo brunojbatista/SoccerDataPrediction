@@ -1,0 +1,1901 @@
+{
+  "generated_at": "2025-12-10T16:36:02.446179",
+  "random_seed": 28708,
+  "total_features": 200,
+  "base_features": [
+    "home_avg_scored_home",
+    "home_avg_conceded_home",
+    "home_cv_scored_home",
+    "home_cv_conceded_home",
+    "home_cv_total_home",
+    "away_avg_scored_away",
+    "away_avg_conceded_away",
+    "away_cv_scored_away",
+    "away_cv_conceded_away",
+    "away_cv_total_away",
+    "home_overall_avg_scored",
+    "home_overall_avg_conceded",
+    "home_overall_cv_total",
+    "away_overall_avg_scored",
+    "away_overall_avg_conceded",
+    "away_overall_cv_total",
+    "h2h_avg_total_goals"
+  ],
+  "features": {
+    "homeavgconceded_subtract_awayoverallavgc": {
+      "type": "binary_combination",
+      "operation": "subtract",
+      "operands": [
+        "home_avg_conceded_home",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "home_avg_conceded_home - away_overall_avg_conceded"
+    },
+    "homeavgconceded_avg_homecvconcededh": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "home_avg_conceded_home",
+        "home_cv_conceded_home"
+      ],
+      "formula": "avg(home_avg_conceded_home, home_cv_conceded_home)"
+    },
+    "homeavgconceded_subtract_h2havgtotalgoal": {
+      "type": "binary_combination",
+      "operation": "subtract",
+      "operands": [
+        "home_avg_conceded_home",
+        "h2h_avg_total_goals"
+      ],
+      "formula": "home_avg_conceded_home - h2h_avg_total_goals"
+    },
+    "awaycvscoredawa_add_homeoverallcvto": {
+      "type": "binary_combination",
+      "operation": "add",
+      "operands": [
+        "away_cv_scored_away",
+        "home_overall_cv_total"
+      ],
+      "formula": "away_cv_scored_away + home_overall_cv_total"
+    },
+    "awaycvconcededa_min_homeoverallavgs": {
+      "type": "binary_combination",
+      "operation": "min",
+      "operands": [
+        "away_cv_conceded_away",
+        "home_overall_avg_scored"
+      ],
+      "formula": "min(away_cv_conceded_away, home_overall_avg_scored)"
+    },
+    "homeavgconceded_min_awaycvscoredawa": {
+      "type": "binary_combination",
+      "operation": "min",
+      "operands": [
+        "home_avg_conceded_home",
+        "away_cv_scored_away"
+      ],
+      "formula": "min(home_avg_conceded_home, away_cv_scored_away)"
+    },
+    "homecvscoredhom_min_awayoverallcvto": {
+      "type": "binary_combination",
+      "operation": "min",
+      "operands": [
+        "home_cv_scored_home",
+        "away_overall_cv_total"
+      ],
+      "formula": "min(home_cv_scored_home, away_overall_cv_total)"
+    },
+    "homecvscoredhom_subtract_awayoverallavgs": {
+      "type": "binary_combination",
+      "operation": "subtract",
+      "operands": [
+        "home_cv_scored_home",
+        "away_overall_avg_scored"
+      ],
+      "formula": "home_cv_scored_home - away_overall_avg_scored"
+    },
+    "homecvtotalhome_min_awayavgconceded": {
+      "type": "binary_combination",
+      "operation": "min",
+      "operands": [
+        "home_cv_total_home",
+        "away_avg_conceded_away"
+      ],
+      "formula": "min(home_cv_total_home, away_avg_conceded_away)"
+    },
+    "awaycvscoredawa_avg_awayoverallavgc": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "away_cv_scored_away",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "avg(away_cv_scored_away, away_overall_avg_conceded)"
+    },
+    "homeoverallavgc_avg_awayoverallcvto": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "home_overall_avg_conceded",
+        "away_overall_cv_total"
+      ],
+      "formula": "avg(home_overall_avg_conceded, away_overall_cv_total)"
+    },
+    "homeoverallavgc_multiply_homeoverallcvto": {
+      "type": "binary_combination",
+      "operation": "multiply",
+      "operands": [
+        "home_overall_avg_conceded",
+        "home_overall_cv_total"
+      ],
+      "formula": "home_overall_avg_conceded * home_overall_cv_total"
+    },
+    "awayavgconceded_max_homeoverallcvto": {
+      "type": "binary_combination",
+      "operation": "max",
+      "operands": [
+        "away_avg_conceded_away",
+        "home_overall_cv_total"
+      ],
+      "formula": "max(away_avg_conceded_away, home_overall_cv_total)"
+    },
+    "awayavgscoredaw_add_h2havgtotalgoal": {
+      "type": "binary_combination",
+      "operation": "add",
+      "operands": [
+        "away_avg_scored_away",
+        "h2h_avg_total_goals"
+      ],
+      "formula": "away_avg_scored_away + h2h_avg_total_goals"
+    },
+    "homeavgscoredho_multiply_awayoverallcvto": {
+      "type": "binary_combination",
+      "operation": "multiply",
+      "operands": [
+        "home_avg_scored_home",
+        "away_overall_cv_total"
+      ],
+      "formula": "home_avg_scored_home * away_overall_cv_total"
+    },
+    "awaycvscoredawa_add_awaycvtotalaway": {
+      "type": "binary_combination",
+      "operation": "add",
+      "operands": [
+        "away_cv_scored_away",
+        "away_cv_total_away"
+      ],
+      "formula": "away_cv_scored_away + away_cv_total_away"
+    },
+    "awayavgconceded_max_homeoverallavgs": {
+      "type": "binary_combination",
+      "operation": "max",
+      "operands": [
+        "away_avg_conceded_away",
+        "home_overall_avg_scored"
+      ],
+      "formula": "max(away_avg_conceded_away, home_overall_avg_scored)"
+    },
+    "homeavgscoredho_avg_awaycvconcededa": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "home_avg_scored_home",
+        "away_cv_conceded_away"
+      ],
+      "formula": "avg(home_avg_scored_home, away_cv_conceded_away)"
+    },
+    "homeoverallavgc_divide_awayoverallavgc": {
+      "type": "binary_combination",
+      "operation": "divide",
+      "operands": [
+        "home_overall_avg_conceded",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "home_overall_avg_conceded / away_overall_avg_conceded"
+    },
+    "homecvscoredhom_avg_awayavgscoredaw": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "home_cv_scored_home",
+        "away_avg_scored_away"
+      ],
+      "formula": "avg(home_cv_scored_home, away_avg_scored_away)"
+    },
+    "homecvconcededh_min_awayoverallcvto": {
+      "type": "binary_combination",
+      "operation": "min",
+      "operands": [
+        "home_cv_conceded_home",
+        "away_overall_cv_total"
+      ],
+      "formula": "min(home_cv_conceded_home, away_overall_cv_total)"
+    },
+    "homecvscoredhom_avg_h2havgtotalgoal": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "home_cv_scored_home",
+        "h2h_avg_total_goals"
+      ],
+      "formula": "avg(home_cv_scored_home, h2h_avg_total_goals)"
+    },
+    "homeavgconceded_avg_awaycvscoredawa": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "home_avg_conceded_home",
+        "away_cv_scored_away"
+      ],
+      "formula": "avg(home_avg_conceded_home, away_cv_scored_away)"
+    },
+    "homeavgconceded_subtract_homecvtotalhome": {
+      "type": "binary_combination",
+      "operation": "subtract",
+      "operands": [
+        "home_avg_conceded_home",
+        "home_cv_total_home"
+      ],
+      "formula": "home_avg_conceded_home - home_cv_total_home"
+    },
+    "awayavgscoredaw_multiply_homeoverallavgc": {
+      "type": "binary_combination",
+      "operation": "multiply",
+      "operands": [
+        "away_avg_scored_away",
+        "home_overall_avg_conceded"
+      ],
+      "formula": "away_avg_scored_away * home_overall_avg_conceded"
+    },
+    "homecvtotalhome_min_awayoverallavgs": {
+      "type": "binary_combination",
+      "operation": "min",
+      "operands": [
+        "home_cv_total_home",
+        "away_overall_avg_scored"
+      ],
+      "formula": "min(home_cv_total_home, away_overall_avg_scored)"
+    },
+    "homecvscoredhom_max_homecvtotalhome": {
+      "type": "binary_combination",
+      "operation": "max",
+      "operands": [
+        "home_cv_scored_home",
+        "home_cv_total_home"
+      ],
+      "formula": "max(home_cv_scored_home, home_cv_total_home)"
+    },
+    "homeoverallavgs_subtract_homeoverallavgc": {
+      "type": "binary_combination",
+      "operation": "subtract",
+      "operands": [
+        "home_overall_avg_scored",
+        "home_overall_avg_conceded"
+      ],
+      "formula": "home_overall_avg_scored - home_overall_avg_conceded"
+    },
+    "homeavgscoredho_add_awayoverallavgc": {
+      "type": "binary_combination",
+      "operation": "add",
+      "operands": [
+        "home_avg_scored_home",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "home_avg_scored_home + away_overall_avg_conceded"
+    },
+    "homeavgscoredho_avg_awaycvtotalaway": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "home_avg_scored_home",
+        "away_cv_total_away"
+      ],
+      "formula": "avg(home_avg_scored_home, away_cv_total_away)"
+    },
+    "awaycvconcededa_divide_h2havgtotalgoal": {
+      "type": "binary_combination",
+      "operation": "divide",
+      "operands": [
+        "away_cv_conceded_away",
+        "h2h_avg_total_goals"
+      ],
+      "formula": "away_cv_conceded_away / h2h_avg_total_goals"
+    },
+    "homeavgscoredho_add_homecvscoredhom": {
+      "type": "binary_combination",
+      "operation": "add",
+      "operands": [
+        "home_avg_scored_home",
+        "home_cv_scored_home"
+      ],
+      "formula": "home_avg_scored_home + home_cv_scored_home"
+    },
+    "awaycvtotalaway_avg_homeoverallavgc": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "away_cv_total_away",
+        "home_overall_avg_conceded"
+      ],
+      "formula": "avg(away_cv_total_away, home_overall_avg_conceded)"
+    },
+    "homecvscoredhom_add_homeoverallavgc": {
+      "type": "binary_combination",
+      "operation": "add",
+      "operands": [
+        "home_cv_scored_home",
+        "home_overall_avg_conceded"
+      ],
+      "formula": "home_cv_scored_home + home_overall_avg_conceded"
+    },
+    "homeoverallcvto_max_awayoverallcvto": {
+      "type": "binary_combination",
+      "operation": "max",
+      "operands": [
+        "home_overall_cv_total",
+        "away_overall_cv_total"
+      ],
+      "formula": "max(home_overall_cv_total, away_overall_cv_total)"
+    },
+    "homeoverallcvto_divide_awayoverallcvto": {
+      "type": "binary_combination",
+      "operation": "divide",
+      "operands": [
+        "home_overall_cv_total",
+        "away_overall_cv_total"
+      ],
+      "formula": "home_overall_cv_total / away_overall_cv_total"
+    },
+    "homeavgconceded_max_homecvtotalhome": {
+      "type": "binary_combination",
+      "operation": "max",
+      "operands": [
+        "home_avg_conceded_home",
+        "home_cv_total_home"
+      ],
+      "formula": "max(home_avg_conceded_home, home_cv_total_home)"
+    },
+    "awaycvscoredawa_subtract_awaycvconcededa": {
+      "type": "binary_combination",
+      "operation": "subtract",
+      "operands": [
+        "away_cv_scored_away",
+        "away_cv_conceded_away"
+      ],
+      "formula": "away_cv_scored_away - away_cv_conceded_away"
+    },
+    "awayavgscoredaw_max_awayavgconceded": {
+      "type": "binary_combination",
+      "operation": "max",
+      "operands": [
+        "away_avg_scored_away",
+        "away_avg_conceded_away"
+      ],
+      "formula": "max(away_avg_scored_away, away_avg_conceded_away)"
+    },
+    "homeoverallavgs_subtract_awayoverallcvto": {
+      "type": "binary_combination",
+      "operation": "subtract",
+      "operands": [
+        "home_overall_avg_scored",
+        "away_overall_cv_total"
+      ],
+      "formula": "home_overall_avg_scored - away_overall_cv_total"
+    },
+    "awaycvscoredawa_add_awaycvconcededa": {
+      "type": "binary_combination",
+      "operation": "add",
+      "operands": [
+        "away_cv_scored_away",
+        "away_cv_conceded_away"
+      ],
+      "formula": "away_cv_scored_away + away_cv_conceded_away"
+    },
+    "awaycvscoredawa_subtract_awayoverallavgs": {
+      "type": "binary_combination",
+      "operation": "subtract",
+      "operands": [
+        "away_cv_scored_away",
+        "away_overall_avg_scored"
+      ],
+      "formula": "away_cv_scored_away - away_overall_avg_scored"
+    },
+    "homeavgconceded_multiply_awayoverallavgc": {
+      "type": "binary_combination",
+      "operation": "multiply",
+      "operands": [
+        "home_avg_conceded_home",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "home_avg_conceded_home * away_overall_avg_conceded"
+    },
+    "homecvtotalhome_avg_awaycvtotalaway": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "home_cv_total_home",
+        "away_cv_total_away"
+      ],
+      "formula": "avg(home_cv_total_home, away_cv_total_away)"
+    },
+    "homeoverallavgs_multiply_homeoverallcvto": {
+      "type": "binary_combination",
+      "operation": "multiply",
+      "operands": [
+        "home_overall_avg_scored",
+        "home_overall_cv_total"
+      ],
+      "formula": "home_overall_avg_scored * home_overall_cv_total"
+    },
+    "homecvconcededh_subtract_homecvtotalhome": {
+      "type": "binary_combination",
+      "operation": "subtract",
+      "operands": [
+        "home_cv_conceded_home",
+        "home_cv_total_home"
+      ],
+      "formula": "home_cv_conceded_home - home_cv_total_home"
+    },
+    "awaycvtotalaway_add_homeoverallavgc": {
+      "type": "binary_combination",
+      "operation": "add",
+      "operands": [
+        "away_cv_total_away",
+        "home_overall_avg_conceded"
+      ],
+      "formula": "away_cv_total_away + home_overall_avg_conceded"
+    },
+    "homeavgconceded_add_h2havgtotalgoal": {
+      "type": "binary_combination",
+      "operation": "add",
+      "operands": [
+        "home_avg_conceded_home",
+        "h2h_avg_total_goals"
+      ],
+      "formula": "home_avg_conceded_home + h2h_avg_total_goals"
+    },
+    "homecvconcededh_max_homeoverallavgc": {
+      "type": "binary_combination",
+      "operation": "max",
+      "operands": [
+        "home_cv_conceded_home",
+        "home_overall_avg_conceded"
+      ],
+      "formula": "max(home_cv_conceded_home, home_overall_avg_conceded)"
+    },
+    "homecvtotalhome_add_h2havgtotalgoal": {
+      "type": "binary_combination",
+      "operation": "add",
+      "operands": [
+        "home_cv_total_home",
+        "h2h_avg_total_goals"
+      ],
+      "formula": "home_cv_total_home + h2h_avg_total_goals"
+    },
+    "awaycvconcededa_avg_awayoverallavgs": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "away_cv_conceded_away",
+        "away_overall_avg_scored"
+      ],
+      "formula": "avg(away_cv_conceded_away, away_overall_avg_scored)"
+    },
+    "awaycvconcededa_add_homeoverallavgc": {
+      "type": "binary_combination",
+      "operation": "add",
+      "operands": [
+        "away_cv_conceded_away",
+        "home_overall_avg_conceded"
+      ],
+      "formula": "away_cv_conceded_away + home_overall_avg_conceded"
+    },
+    "awayoverallavgc_multiply_h2havgtotalgoal": {
+      "type": "binary_combination",
+      "operation": "multiply",
+      "operands": [
+        "away_overall_avg_conceded",
+        "h2h_avg_total_goals"
+      ],
+      "formula": "away_overall_avg_conceded * h2h_avg_total_goals"
+    },
+    "awaycvconcededa_min_awayoverallavgc": {
+      "type": "binary_combination",
+      "operation": "min",
+      "operands": [
+        "away_cv_conceded_away",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "min(away_cv_conceded_away, away_overall_avg_conceded)"
+    },
+    "awayavgscoredaw_multiply_awaycvconcededa": {
+      "type": "binary_combination",
+      "operation": "multiply",
+      "operands": [
+        "away_avg_scored_away",
+        "away_cv_conceded_away"
+      ],
+      "formula": "away_avg_scored_away * away_cv_conceded_away"
+    },
+    "homecvscoredhom_min_homeoverallcvto": {
+      "type": "binary_combination",
+      "operation": "min",
+      "operands": [
+        "home_cv_scored_home",
+        "home_overall_cv_total"
+      ],
+      "formula": "min(home_cv_scored_home, home_overall_cv_total)"
+    },
+    "homecvtotalhome_avg_awaycvscoredawa": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "home_cv_total_home",
+        "away_cv_scored_away"
+      ],
+      "formula": "avg(home_cv_total_home, away_cv_scored_away)"
+    },
+    "awayoverallavgs_subtract_awayoverallavgc": {
+      "type": "binary_combination",
+      "operation": "subtract",
+      "operands": [
+        "away_overall_avg_scored",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "away_overall_avg_scored - away_overall_avg_conceded"
+    },
+    "homeavgscoredho_max_h2havgtotalgoal": {
+      "type": "binary_combination",
+      "operation": "max",
+      "operands": [
+        "home_avg_scored_home",
+        "h2h_avg_total_goals"
+      ],
+      "formula": "max(home_avg_scored_home, h2h_avg_total_goals)"
+    },
+    "awaycvtotalaway_avg_h2havgtotalgoal": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "away_cv_total_away",
+        "h2h_avg_total_goals"
+      ],
+      "formula": "avg(away_cv_total_away, h2h_avg_total_goals)"
+    },
+    "homeavgconceded_max_homeoverallavgs": {
+      "type": "binary_combination",
+      "operation": "max",
+      "operands": [
+        "home_avg_conceded_home",
+        "home_overall_avg_scored"
+      ],
+      "formula": "max(home_avg_conceded_home, home_overall_avg_scored)"
+    },
+    "awayoverallavgs_add_awayoverallcvto": {
+      "type": "binary_combination",
+      "operation": "add",
+      "operands": [
+        "away_overall_avg_scored",
+        "away_overall_cv_total"
+      ],
+      "formula": "away_overall_avg_scored + away_overall_cv_total"
+    },
+    "homecvtotalhome_max_h2havgtotalgoal": {
+      "type": "binary_combination",
+      "operation": "max",
+      "operands": [
+        "home_cv_total_home",
+        "h2h_avg_total_goals"
+      ],
+      "formula": "max(home_cv_total_home, h2h_avg_total_goals)"
+    },
+    "awaycvconcededa_divide_homeoverallavgs": {
+      "type": "binary_combination",
+      "operation": "divide",
+      "operands": [
+        "away_cv_conceded_away",
+        "home_overall_avg_scored"
+      ],
+      "formula": "away_cv_conceded_away / home_overall_avg_scored"
+    },
+    "homeavgscoredho_min_awayavgscoredaw": {
+      "type": "binary_combination",
+      "operation": "min",
+      "operands": [
+        "home_avg_scored_home",
+        "away_avg_scored_away"
+      ],
+      "formula": "min(home_avg_scored_home, away_avg_scored_away)"
+    },
+    "awaycvtotalaway_multiply_awayoverallavgc": {
+      "type": "binary_combination",
+      "operation": "multiply",
+      "operands": [
+        "away_cv_total_away",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "away_cv_total_away * away_overall_avg_conceded"
+    },
+    "homecvconcededh_multiply_awayoverallcvto": {
+      "type": "binary_combination",
+      "operation": "multiply",
+      "operands": [
+        "home_cv_conceded_home",
+        "away_overall_cv_total"
+      ],
+      "formula": "home_cv_conceded_home * away_overall_cv_total"
+    },
+    "awayavgscoredaw_avg_awayoverallcvto": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "away_avg_scored_away",
+        "away_overall_cv_total"
+      ],
+      "formula": "avg(away_avg_scored_away, away_overall_cv_total)"
+    },
+    "awaycvtotalaway_max_homeoverallcvto": {
+      "type": "binary_combination",
+      "operation": "max",
+      "operands": [
+        "away_cv_total_away",
+        "home_overall_cv_total"
+      ],
+      "formula": "max(away_cv_total_away, home_overall_cv_total)"
+    },
+    "awayoverallavgc_avg_awayoverallcvto": {
+      "type": "binary_combination",
+      "operation": "avg",
+      "operands": [
+        "away_overall_avg_conceded",
+        "away_overall_cv_total"
+      ],
+      "formula": "avg(away_overall_avg_conceded, away_overall_cv_total)"
+    },
+    "away_overall_avg_scored_cube": {
+      "type": "unary_transformation",
+      "operation": "cube",
+      "operands": [
+        "away_overall_avg_scored"
+      ],
+      "formula": "cube(away_overall_avg_scored)"
+    },
+    "away_cv_total_away_square": {
+      "type": "unary_transformation",
+      "operation": "square",
+      "operands": [
+        "away_cv_total_away"
+      ],
+      "formula": "square(away_cv_total_away)"
+    },
+    "away_cv_total_away_log": {
+      "type": "unary_transformation",
+      "operation": "log",
+      "operands": [
+        "away_cv_total_away"
+      ],
+      "formula": "log(away_cv_total_away)"
+    },
+    "home_cv_total_home_inverse": {
+      "type": "unary_transformation",
+      "operation": "inverse",
+      "operands": [
+        "home_cv_total_home"
+      ],
+      "formula": "inverse(home_cv_total_home)"
+    },
+    "home_overall_avg_conceded_abs": {
+      "type": "unary_transformation",
+      "operation": "abs",
+      "operands": [
+        "home_overall_avg_conceded"
+      ],
+      "formula": "abs(home_overall_avg_conceded)"
+    },
+    "away_avg_conceded_away_sign": {
+      "type": "unary_transformation",
+      "operation": "sign",
+      "operands": [
+        "away_avg_conceded_away"
+      ],
+      "formula": "sign(away_avg_conceded_away)"
+    },
+    "away_avg_scored_away_abs": {
+      "type": "unary_transformation",
+      "operation": "abs",
+      "operands": [
+        "away_avg_scored_away"
+      ],
+      "formula": "abs(away_avg_scored_away)"
+    },
+    "away_cv_scored_away_square": {
+      "type": "unary_transformation",
+      "operation": "square",
+      "operands": [
+        "away_cv_scored_away"
+      ],
+      "formula": "square(away_cv_scored_away)"
+    },
+    "away_cv_scored_away_inverse": {
+      "type": "unary_transformation",
+      "operation": "inverse",
+      "operands": [
+        "away_cv_scored_away"
+      ],
+      "formula": "inverse(away_cv_scored_away)"
+    },
+    "away_overall_avg_scored_square": {
+      "type": "unary_transformation",
+      "operation": "square",
+      "operands": [
+        "away_overall_avg_scored"
+      ],
+      "formula": "square(away_overall_avg_scored)"
+    },
+    "away_cv_conceded_away_log": {
+      "type": "unary_transformation",
+      "operation": "log",
+      "operands": [
+        "away_cv_conceded_away"
+      ],
+      "formula": "log(away_cv_conceded_away)"
+    },
+    "home_overall_cv_total_inverse": {
+      "type": "unary_transformation",
+      "operation": "inverse",
+      "operands": [
+        "home_overall_cv_total"
+      ],
+      "formula": "inverse(home_overall_cv_total)"
+    },
+    "away_avg_scored_away_log": {
+      "type": "unary_transformation",
+      "operation": "log",
+      "operands": [
+        "away_avg_scored_away"
+      ],
+      "formula": "log(away_avg_scored_away)"
+    },
+    "home_avg_scored_home_inverse": {
+      "type": "unary_transformation",
+      "operation": "inverse",
+      "operands": [
+        "home_avg_scored_home"
+      ],
+      "formula": "inverse(home_avg_scored_home)"
+    },
+    "home_cv_scored_home_log": {
+      "type": "unary_transformation",
+      "operation": "log",
+      "operands": [
+        "home_cv_scored_home"
+      ],
+      "formula": "log(home_cv_scored_home)"
+    },
+    "home_overall_avg_conceded_square": {
+      "type": "unary_transformation",
+      "operation": "square",
+      "operands": [
+        "home_overall_avg_conceded"
+      ],
+      "formula": "square(home_overall_avg_conceded)"
+    },
+    "away_cv_total_away_sqrt": {
+      "type": "unary_transformation",
+      "operation": "sqrt",
+      "operands": [
+        "away_cv_total_away"
+      ],
+      "formula": "sqrt(away_cv_total_away)"
+    },
+    "away_avg_conceded_away_square": {
+      "type": "unary_transformation",
+      "operation": "square",
+      "operands": [
+        "away_avg_conceded_away"
+      ],
+      "formula": "square(away_avg_conceded_away)"
+    },
+    "home_cv_scored_home_inverse": {
+      "type": "unary_transformation",
+      "operation": "inverse",
+      "operands": [
+        "home_cv_scored_home"
+      ],
+      "formula": "inverse(home_cv_scored_home)"
+    },
+    "h2h_avg_total_goals_sqrt": {
+      "type": "unary_transformation",
+      "operation": "sqrt",
+      "operands": [
+        "h2h_avg_total_goals"
+      ],
+      "formula": "sqrt(h2h_avg_total_goals)"
+    },
+    "home_overall_cv_total_sign": {
+      "type": "unary_transformation",
+      "operation": "sign",
+      "operands": [
+        "home_overall_cv_total"
+      ],
+      "formula": "sign(home_overall_cv_total)"
+    },
+    "away_cv_total_away_sign": {
+      "type": "unary_transformation",
+      "operation": "sign",
+      "operands": [
+        "away_cv_total_away"
+      ],
+      "formula": "sign(away_cv_total_away)"
+    },
+    "home_avg_scored_home_cube": {
+      "type": "unary_transformation",
+      "operation": "cube",
+      "operands": [
+        "home_avg_scored_home"
+      ],
+      "formula": "cube(home_avg_scored_home)"
+    },
+    "away_overall_avg_conceded_sign": {
+      "type": "unary_transformation",
+      "operation": "sign",
+      "operands": [
+        "away_overall_avg_conceded"
+      ],
+      "formula": "sign(away_overall_avg_conceded)"
+    },
+    "away_cv_total_away_cube": {
+      "type": "unary_transformation",
+      "operation": "cube",
+      "operands": [
+        "away_cv_total_away"
+      ],
+      "formula": "cube(away_cv_total_away)"
+    },
+    "home_avg_scored_home_abs": {
+      "type": "unary_transformation",
+      "operation": "abs",
+      "operands": [
+        "home_avg_scored_home"
+      ],
+      "formula": "abs(home_avg_scored_home)"
+    },
+    "home_cv_scored_home_square": {
+      "type": "unary_transformation",
+      "operation": "square",
+      "operands": [
+        "home_cv_scored_home"
+      ],
+      "formula": "square(home_cv_scored_home)"
+    },
+    "home_cv_total_home_sqrt": {
+      "type": "unary_transformation",
+      "operation": "sqrt",
+      "operands": [
+        "home_cv_total_home"
+      ],
+      "formula": "sqrt(home_cv_total_home)"
+    },
+    "away_cv_conceded_away_sign": {
+      "type": "unary_transformation",
+      "operation": "sign",
+      "operands": [
+        "away_cv_conceded_away"
+      ],
+      "formula": "sign(away_cv_conceded_away)"
+    },
+    "home_avg_scored_home_sign": {
+      "type": "unary_transformation",
+      "operation": "sign",
+      "operands": [
+        "home_avg_scored_home"
+      ],
+      "formula": "sign(home_avg_scored_home)"
+    },
+    "home_overall_cv_total_abs": {
+      "type": "unary_transformation",
+      "operation": "abs",
+      "operands": [
+        "home_overall_cv_total"
+      ],
+      "formula": "abs(home_overall_cv_total)"
+    },
+    "h2h_avg_total_goals_log": {
+      "type": "unary_transformation",
+      "operation": "log",
+      "operands": [
+        "h2h_avg_total_goals"
+      ],
+      "formula": "log(h2h_avg_total_goals)"
+    },
+    "away_overall_avg_conceded_sqrt": {
+      "type": "unary_transformation",
+      "operation": "sqrt",
+      "operands": [
+        "away_overall_avg_conceded"
+      ],
+      "formula": "sqrt(away_overall_avg_conceded)"
+    },
+    "away_avg_conceded_away_inverse": {
+      "type": "unary_transformation",
+      "operation": "inverse",
+      "operands": [
+        "away_avg_conceded_away"
+      ],
+      "formula": "inverse(away_avg_conceded_away)"
+    },
+    "home_overall_cv_total_cube": {
+      "type": "unary_transformation",
+      "operation": "cube",
+      "operands": [
+        "home_overall_cv_total"
+      ],
+      "formula": "cube(home_overall_cv_total)"
+    },
+    "away_overall_avg_scored_inverse": {
+      "type": "unary_transformation",
+      "operation": "inverse",
+      "operands": [
+        "away_overall_avg_scored"
+      ],
+      "formula": "inverse(away_overall_avg_scored)"
+    },
+    "away_overall_avg_scored_log": {
+      "type": "unary_transformation",
+      "operation": "log",
+      "operands": [
+        "away_overall_avg_scored"
+      ],
+      "formula": "log(away_overall_avg_scored)"
+    },
+    "away_overall_avg_conceded_cube": {
+      "type": "unary_transformation",
+      "operation": "cube",
+      "operands": [
+        "away_overall_avg_conceded"
+      ],
+      "formula": "cube(away_overall_avg_conceded)"
+    },
+    "away_avg_conceded_away_sqrt": {
+      "type": "unary_transformation",
+      "operation": "sqrt",
+      "operands": [
+        "away_avg_conceded_away"
+      ],
+      "formula": "sqrt(away_avg_conceded_away)"
+    },
+    "away_avg_scored_away_square": {
+      "type": "unary_transformation",
+      "operation": "square",
+      "operands": [
+        "away_avg_scored_away"
+      ],
+      "formula": "square(away_avg_scored_away)"
+    },
+    "home_cv_conceded_home_inverse": {
+      "type": "unary_transformation",
+      "operation": "inverse",
+      "operands": [
+        "home_cv_conceded_home"
+      ],
+      "formula": "inverse(home_cv_conceded_home)"
+    },
+    "home_cv_scored_home_abs": {
+      "type": "unary_transformation",
+      "operation": "abs",
+      "operands": [
+        "home_cv_scored_home"
+      ],
+      "formula": "abs(home_cv_scored_home)"
+    },
+    "away_avg_scored_away_inverse": {
+      "type": "unary_transformation",
+      "operation": "inverse",
+      "operands": [
+        "away_avg_scored_away"
+      ],
+      "formula": "inverse(away_avg_scored_away)"
+    },
+    "home_overall_avg_conceded_sqrt": {
+      "type": "unary_transformation",
+      "operation": "sqrt",
+      "operands": [
+        "home_overall_avg_conceded"
+      ],
+      "formula": "sqrt(home_overall_avg_conceded)"
+    },
+    "home_overall_cv_total_square": {
+      "type": "unary_transformation",
+      "operation": "square",
+      "operands": [
+        "home_overall_cv_total"
+      ],
+      "formula": "square(home_overall_cv_total)"
+    },
+    "away_cv_total_away_abs": {
+      "type": "unary_transformation",
+      "operation": "abs",
+      "operands": [
+        "away_cv_total_away"
+      ],
+      "formula": "abs(away_cv_total_away)"
+    },
+    "home_avg_conceded_home_inverse": {
+      "type": "unary_transformation",
+      "operation": "inverse",
+      "operands": [
+        "home_avg_conceded_home"
+      ],
+      "formula": "inverse(home_avg_conceded_home)"
+    },
+    "away_avg_conceded_away_cube": {
+      "type": "unary_transformation",
+      "operation": "cube",
+      "operands": [
+        "away_avg_conceded_away"
+      ],
+      "formula": "cube(away_avg_conceded_away)"
+    },
+    "away_overall_avg_scored_sign": {
+      "type": "unary_transformation",
+      "operation": "sign",
+      "operands": [
+        "away_overall_avg_scored"
+      ],
+      "formula": "sign(away_overall_avg_scored)"
+    },
+    "home_cv_conceded_home_cube": {
+      "type": "unary_transformation",
+      "operation": "cube",
+      "operands": [
+        "home_cv_conceded_home"
+      ],
+      "formula": "cube(home_cv_conceded_home)"
+    },
+    "interaction_add_0": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_overall_cv_total",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "home_overall_cv_total + away_overall_avg_conceded",
+      "description": "Interacao entre home_overall_cv_total e away_overall_avg_conceded"
+    },
+    "interaction_subtract_1": {
+      "type": "interaction",
+      "operation": "subtract",
+      "operands": [
+        "home_avg_scored_home",
+        "away_overall_avg_scored"
+      ],
+      "formula": "home_avg_scored_home - away_overall_avg_scored",
+      "description": "Interacao entre home_avg_scored_home e away_overall_avg_scored"
+    },
+    "interaction_add_2": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_cv_total_home",
+        "away_cv_total_away"
+      ],
+      "formula": "home_cv_total_home + away_cv_total_away",
+      "description": "Interacao entre home_cv_total_home e away_cv_total_away"
+    },
+    "interaction_add_3": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_avg_conceded_home",
+        "away_avg_conceded_away"
+      ],
+      "formula": "home_avg_conceded_home + away_avg_conceded_away",
+      "description": "Interacao entre home_avg_conceded_home e away_avg_conceded_away"
+    },
+    "interaction_divide_4": {
+      "type": "interaction",
+      "operation": "divide",
+      "operands": [
+        "home_cv_total_home",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "home_cv_total_home / away_overall_avg_conceded",
+      "description": "Interacao entre home_cv_total_home e away_overall_avg_conceded"
+    },
+    "interaction_subtract_5": {
+      "type": "interaction",
+      "operation": "subtract",
+      "operands": [
+        "home_avg_conceded_home",
+        "away_cv_conceded_away"
+      ],
+      "formula": "home_avg_conceded_home - away_cv_conceded_away",
+      "description": "Interacao entre home_avg_conceded_home e away_cv_conceded_away"
+    },
+    "interaction_subtract_6": {
+      "type": "interaction",
+      "operation": "subtract",
+      "operands": [
+        "home_avg_scored_home",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "home_avg_scored_home - away_overall_avg_conceded",
+      "description": "Interacao entre home_avg_scored_home e away_overall_avg_conceded"
+    },
+    "interaction_multiply_7": {
+      "type": "interaction",
+      "operation": "multiply",
+      "operands": [
+        "home_cv_total_home",
+        "away_avg_scored_away"
+      ],
+      "formula": "home_cv_total_home * away_avg_scored_away",
+      "description": "Interacao entre home_cv_total_home e away_avg_scored_away"
+    },
+    "interaction_divide_8": {
+      "type": "interaction",
+      "operation": "divide",
+      "operands": [
+        "home_overall_avg_scored",
+        "away_cv_total_away"
+      ],
+      "formula": "home_overall_avg_scored / away_cv_total_away",
+      "description": "Interacao entre home_overall_avg_scored e away_cv_total_away"
+    },
+    "interaction_add_9": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_avg_conceded_home",
+        "away_cv_total_away"
+      ],
+      "formula": "home_avg_conceded_home + away_cv_total_away",
+      "description": "Interacao entre home_avg_conceded_home e away_cv_total_away"
+    },
+    "interaction_subtract_10": {
+      "type": "interaction",
+      "operation": "subtract",
+      "operands": [
+        "home_cv_scored_home",
+        "away_cv_total_away"
+      ],
+      "formula": "home_cv_scored_home - away_cv_total_away",
+      "description": "Interacao entre home_cv_scored_home e away_cv_total_away"
+    },
+    "interaction_multiply_11": {
+      "type": "interaction",
+      "operation": "multiply",
+      "operands": [
+        "home_avg_conceded_home",
+        "away_cv_conceded_away"
+      ],
+      "formula": "home_avg_conceded_home * away_cv_conceded_away",
+      "description": "Interacao entre home_avg_conceded_home e away_cv_conceded_away"
+    },
+    "interaction_divide_12": {
+      "type": "interaction",
+      "operation": "divide",
+      "operands": [
+        "home_avg_scored_home",
+        "away_cv_total_away"
+      ],
+      "formula": "home_avg_scored_home / away_cv_total_away",
+      "description": "Interacao entre home_avg_scored_home e away_cv_total_away"
+    },
+    "interaction_divide_13": {
+      "type": "interaction",
+      "operation": "divide",
+      "operands": [
+        "home_overall_cv_total",
+        "away_cv_total_away"
+      ],
+      "formula": "home_overall_cv_total / away_cv_total_away",
+      "description": "Interacao entre home_overall_cv_total e away_cv_total_away"
+    },
+    "interaction_subtract_14": {
+      "type": "interaction",
+      "operation": "subtract",
+      "operands": [
+        "home_overall_cv_total",
+        "away_avg_scored_away"
+      ],
+      "formula": "home_overall_cv_total - away_avg_scored_away",
+      "description": "Interacao entre home_overall_cv_total e away_avg_scored_away"
+    },
+    "interaction_divide_15": {
+      "type": "interaction",
+      "operation": "divide",
+      "operands": [
+        "home_avg_conceded_home",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "home_avg_conceded_home / away_overall_avg_conceded",
+      "description": "Interacao entre home_avg_conceded_home e away_overall_avg_conceded"
+    },
+    "interaction_add_16": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_avg_scored_home",
+        "away_cv_scored_away"
+      ],
+      "formula": "home_avg_scored_home + away_cv_scored_away",
+      "description": "Interacao entre home_avg_scored_home e away_cv_scored_away"
+    },
+    "interaction_divide_17": {
+      "type": "interaction",
+      "operation": "divide",
+      "operands": [
+        "home_overall_avg_conceded",
+        "away_overall_cv_total"
+      ],
+      "formula": "home_overall_avg_conceded / away_overall_cv_total",
+      "description": "Interacao entre home_overall_avg_conceded e away_overall_cv_total"
+    },
+    "interaction_subtract_18": {
+      "type": "interaction",
+      "operation": "subtract",
+      "operands": [
+        "home_cv_conceded_home",
+        "away_cv_scored_away"
+      ],
+      "formula": "home_cv_conceded_home - away_cv_scored_away",
+      "description": "Interacao entre home_cv_conceded_home e away_cv_scored_away"
+    },
+    "interaction_subtract_19": {
+      "type": "interaction",
+      "operation": "subtract",
+      "operands": [
+        "home_overall_avg_scored",
+        "away_cv_total_away"
+      ],
+      "formula": "home_overall_avg_scored - away_cv_total_away",
+      "description": "Interacao entre home_overall_avg_scored e away_cv_total_away"
+    },
+    "interaction_add_20": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_overall_cv_total",
+        "away_avg_conceded_away"
+      ],
+      "formula": "home_overall_cv_total + away_avg_conceded_away",
+      "description": "Interacao entre home_overall_cv_total e away_avg_conceded_away"
+    },
+    "interaction_multiply_21": {
+      "type": "interaction",
+      "operation": "multiply",
+      "operands": [
+        "home_cv_total_home",
+        "away_avg_scored_away"
+      ],
+      "formula": "home_cv_total_home * away_avg_scored_away",
+      "description": "Interacao entre home_cv_total_home e away_avg_scored_away"
+    },
+    "interaction_divide_22": {
+      "type": "interaction",
+      "operation": "divide",
+      "operands": [
+        "home_overall_avg_scored",
+        "away_cv_conceded_away"
+      ],
+      "formula": "home_overall_avg_scored / away_cv_conceded_away",
+      "description": "Interacao entre home_overall_avg_scored e away_cv_conceded_away"
+    },
+    "interaction_multiply_23": {
+      "type": "interaction",
+      "operation": "multiply",
+      "operands": [
+        "home_overall_avg_conceded",
+        "away_overall_avg_scored"
+      ],
+      "formula": "home_overall_avg_conceded * away_overall_avg_scored",
+      "description": "Interacao entre home_overall_avg_conceded e away_overall_avg_scored"
+    },
+    "interaction_multiply_24": {
+      "type": "interaction",
+      "operation": "multiply",
+      "operands": [
+        "home_overall_avg_conceded",
+        "away_overall_avg_scored"
+      ],
+      "formula": "home_overall_avg_conceded * away_overall_avg_scored",
+      "description": "Interacao entre home_overall_avg_conceded e away_overall_avg_scored"
+    },
+    "interaction_add_25": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_cv_conceded_home",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "home_cv_conceded_home + away_overall_avg_conceded",
+      "description": "Interacao entre home_cv_conceded_home e away_overall_avg_conceded"
+    },
+    "interaction_subtract_26": {
+      "type": "interaction",
+      "operation": "subtract",
+      "operands": [
+        "home_cv_total_home",
+        "away_avg_conceded_away"
+      ],
+      "formula": "home_cv_total_home - away_avg_conceded_away",
+      "description": "Interacao entre home_cv_total_home e away_avg_conceded_away"
+    },
+    "interaction_add_27": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_overall_avg_scored",
+        "away_avg_conceded_away"
+      ],
+      "formula": "home_overall_avg_scored + away_avg_conceded_away",
+      "description": "Interacao entre home_overall_avg_scored e away_avg_conceded_away"
+    },
+    "interaction_divide_28": {
+      "type": "interaction",
+      "operation": "divide",
+      "operands": [
+        "home_avg_scored_home",
+        "away_cv_total_away"
+      ],
+      "formula": "home_avg_scored_home / away_cv_total_away",
+      "description": "Interacao entre home_avg_scored_home e away_cv_total_away"
+    },
+    "interaction_add_29": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_overall_avg_scored",
+        "away_cv_total_away"
+      ],
+      "formula": "home_overall_avg_scored + away_cv_total_away",
+      "description": "Interacao entre home_overall_avg_scored e away_cv_total_away"
+    },
+    "interaction_add_30": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_cv_total_home",
+        "away_overall_cv_total"
+      ],
+      "formula": "home_cv_total_home + away_overall_cv_total",
+      "description": "Interacao entre home_cv_total_home e away_overall_cv_total"
+    },
+    "interaction_add_31": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_cv_scored_home",
+        "away_cv_total_away"
+      ],
+      "formula": "home_cv_scored_home + away_cv_total_away",
+      "description": "Interacao entre home_cv_scored_home e away_cv_total_away"
+    },
+    "interaction_add_32": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_overall_cv_total",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "home_overall_cv_total + away_overall_avg_conceded",
+      "description": "Interacao entre home_overall_cv_total e away_overall_avg_conceded"
+    },
+    "interaction_multiply_33": {
+      "type": "interaction",
+      "operation": "multiply",
+      "operands": [
+        "home_overall_cv_total",
+        "away_cv_scored_away"
+      ],
+      "formula": "home_overall_cv_total * away_cv_scored_away",
+      "description": "Interacao entre home_overall_cv_total e away_cv_scored_away"
+    },
+    "interaction_subtract_34": {
+      "type": "interaction",
+      "operation": "subtract",
+      "operands": [
+        "home_overall_cv_total",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "home_overall_cv_total - away_overall_avg_conceded",
+      "description": "Interacao entre home_overall_cv_total e away_overall_avg_conceded"
+    },
+    "interaction_divide_35": {
+      "type": "interaction",
+      "operation": "divide",
+      "operands": [
+        "home_cv_total_home",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "home_cv_total_home / away_overall_avg_conceded",
+      "description": "Interacao entre home_cv_total_home e away_overall_avg_conceded"
+    },
+    "interaction_subtract_36": {
+      "type": "interaction",
+      "operation": "subtract",
+      "operands": [
+        "home_cv_conceded_home",
+        "away_overall_avg_scored"
+      ],
+      "formula": "home_cv_conceded_home - away_overall_avg_scored",
+      "description": "Interacao entre home_cv_conceded_home e away_overall_avg_scored"
+    },
+    "interaction_multiply_37": {
+      "type": "interaction",
+      "operation": "multiply",
+      "operands": [
+        "home_cv_scored_home",
+        "away_overall_avg_conceded"
+      ],
+      "formula": "home_cv_scored_home * away_overall_avg_conceded",
+      "description": "Interacao entre home_cv_scored_home e away_overall_avg_conceded"
+    },
+    "interaction_subtract_38": {
+      "type": "interaction",
+      "operation": "subtract",
+      "operands": [
+        "home_avg_conceded_home",
+        "away_overall_avg_scored"
+      ],
+      "formula": "home_avg_conceded_home - away_overall_avg_scored",
+      "description": "Interacao entre home_avg_conceded_home e away_overall_avg_scored"
+    },
+    "interaction_divide_39": {
+      "type": "interaction",
+      "operation": "divide",
+      "operands": [
+        "home_overall_avg_conceded",
+        "away_avg_conceded_away"
+      ],
+      "formula": "home_overall_avg_conceded / away_avg_conceded_away",
+      "description": "Interacao entre home_overall_avg_conceded e away_avg_conceded_away"
+    },
+    "interaction_divide_40": {
+      "type": "interaction",
+      "operation": "divide",
+      "operands": [
+        "home_overall_avg_scored",
+        "away_cv_scored_away"
+      ],
+      "formula": "home_overall_avg_scored / away_cv_scored_away",
+      "description": "Interacao entre home_overall_avg_scored e away_cv_scored_away"
+    },
+    "interaction_add_41": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_avg_scored_home",
+        "away_overall_avg_scored"
+      ],
+      "formula": "home_avg_scored_home + away_overall_avg_scored",
+      "description": "Interacao entre home_avg_scored_home e away_overall_avg_scored"
+    },
+    "interaction_add_42": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_avg_conceded_home",
+        "away_cv_scored_away"
+      ],
+      "formula": "home_avg_conceded_home + away_cv_scored_away",
+      "description": "Interacao entre home_avg_conceded_home e away_cv_scored_away"
+    },
+    "interaction_add_43": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_overall_avg_scored",
+        "away_cv_scored_away"
+      ],
+      "formula": "home_overall_avg_scored + away_cv_scored_away",
+      "description": "Interacao entre home_overall_avg_scored e away_cv_scored_away"
+    },
+    "interaction_divide_44": {
+      "type": "interaction",
+      "operation": "divide",
+      "operands": [
+        "home_overall_avg_scored",
+        "away_avg_conceded_away"
+      ],
+      "formula": "home_overall_avg_scored / away_avg_conceded_away",
+      "description": "Interacao entre home_overall_avg_scored e away_avg_conceded_away"
+    },
+    "interaction_divide_45": {
+      "type": "interaction",
+      "operation": "divide",
+      "operands": [
+        "home_overall_cv_total",
+        "away_avg_scored_away"
+      ],
+      "formula": "home_overall_cv_total / away_avg_scored_away",
+      "description": "Interacao entre home_overall_cv_total e away_avg_scored_away"
+    },
+    "interaction_divide_46": {
+      "type": "interaction",
+      "operation": "divide",
+      "operands": [
+        "home_cv_conceded_home",
+        "away_avg_scored_away"
+      ],
+      "formula": "home_cv_conceded_home / away_avg_scored_away",
+      "description": "Interacao entre home_cv_conceded_home e away_avg_scored_away"
+    },
+    "interaction_add_47": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_overall_cv_total",
+        "away_avg_conceded_away"
+      ],
+      "formula": "home_overall_cv_total + away_avg_conceded_away",
+      "description": "Interacao entre home_overall_cv_total e away_avg_conceded_away"
+    },
+    "interaction_add_48": {
+      "type": "interaction",
+      "operation": "add",
+      "operands": [
+        "home_avg_scored_home",
+        "away_avg_scored_away"
+      ],
+      "formula": "home_avg_scored_home + away_avg_scored_away",
+      "description": "Interacao entre home_avg_scored_home e away_avg_scored_away"
+    },
+    "interaction_subtract_49": {
+      "type": "interaction",
+      "operation": "subtract",
+      "operands": [
+        "home_overall_avg_conceded",
+        "away_cv_conceded_away"
+      ],
+      "formula": "home_overall_avg_conceded - away_cv_conceded_away",
+      "description": "Interacao entre home_overall_avg_conceded e away_cv_conceded_away"
+    },
+    "poly_home_avg_away_ove": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_avg_conceded_home",
+        "away_overall_cv_total"
+      ],
+      "formula": "home_avg_conceded_home * away_overall_cv_total",
+      "degree": 2
+    },
+    "poly_away_cv__h2h_avg__away_cv_": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "away_cv_scored_away",
+        "h2h_avg_total_goals",
+        "away_cv_total_away"
+      ],
+      "formula": "away_cv_scored_away * h2h_avg_total_goals * away_cv_total_away",
+      "degree": 3
+    },
+    "poly_away_ove_home_cv_": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "away_overall_avg_conceded",
+        "home_cv_conceded_home"
+      ],
+      "formula": "away_overall_avg_conceded * home_cv_conceded_home",
+      "degree": 2
+    },
+    "poly_home_ove_away_ove_home_avg": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_overall_avg_conceded",
+        "away_overall_avg_conceded",
+        "home_avg_conceded_home"
+      ],
+      "formula": "home_overall_avg_conceded * away_overall_avg_conceded * home_avg_conceded_home",
+      "degree": 3
+    },
+    "poly_h2h_avg__home_cv_": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "h2h_avg_total_goals",
+        "home_cv_conceded_home"
+      ],
+      "formula": "h2h_avg_total_goals * home_cv_conceded_home",
+      "degree": 2
+    },
+    "poly_home_avg_h2h_avg__home_ove": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_avg_scored_home",
+        "h2h_avg_total_goals",
+        "home_overall_avg_conceded"
+      ],
+      "formula": "home_avg_scored_home * h2h_avg_total_goals * home_overall_avg_conceded",
+      "degree": 3
+    },
+    "poly_home_avg_away_ove_away_ove": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_avg_conceded_home",
+        "away_overall_avg_conceded",
+        "away_overall_avg_scored"
+      ],
+      "formula": "home_avg_conceded_home * away_overall_avg_conceded * away_overall_avg_scored",
+      "degree": 3
+    },
+    "poly_home_cv__h2h_avg__home_ove": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_cv_conceded_home",
+        "h2h_avg_total_goals",
+        "home_overall_cv_total"
+      ],
+      "formula": "home_cv_conceded_home * h2h_avg_total_goals * home_overall_cv_total",
+      "degree": 3
+    },
+    "poly_home_cv__home_avg_home_cv_": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_cv_total_home",
+        "home_avg_conceded_home",
+        "home_cv_scored_home"
+      ],
+      "formula": "home_cv_total_home * home_avg_conceded_home * home_cv_scored_home",
+      "degree": 3
+    },
+    "poly_home_ove_home_avg_home_ove": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_overall_cv_total",
+        "home_avg_conceded_home",
+        "home_overall_avg_conceded"
+      ],
+      "formula": "home_overall_cv_total * home_avg_conceded_home * home_overall_avg_conceded",
+      "degree": 3
+    },
+    "poly_home_ove_home_ove": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_overall_avg_conceded",
+        "home_overall_avg_scored"
+      ],
+      "formula": "home_overall_avg_conceded * home_overall_avg_scored",
+      "degree": 2
+    },
+    "poly_away_avg_home_avg_home_ove": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "away_avg_conceded_away",
+        "home_avg_conceded_home",
+        "home_overall_avg_scored"
+      ],
+      "formula": "away_avg_conceded_away * home_avg_conceded_home * home_overall_avg_scored",
+      "degree": 3
+    },
+    "poly_away_ove_home_cv__home_ove": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "away_overall_avg_scored",
+        "home_cv_conceded_home",
+        "home_overall_avg_conceded"
+      ],
+      "formula": "away_overall_avg_scored * home_cv_conceded_home * home_overall_avg_conceded",
+      "degree": 3
+    },
+    "poly_home_cv__home_cv_": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_cv_scored_home",
+        "home_cv_conceded_home"
+      ],
+      "formula": "home_cv_scored_home * home_cv_conceded_home",
+      "degree": 2
+    },
+    "poly_home_ove_away_cv_": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_overall_avg_conceded",
+        "away_cv_scored_away"
+      ],
+      "formula": "home_overall_avg_conceded * away_cv_scored_away",
+      "degree": 2
+    },
+    "poly_home_cv__home_avg": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_cv_scored_home",
+        "home_avg_conceded_home"
+      ],
+      "formula": "home_cv_scored_home * home_avg_conceded_home",
+      "degree": 2
+    },
+    "poly_home_avg_home_cv__away_ove": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_avg_conceded_home",
+        "home_cv_scored_home",
+        "away_overall_cv_total"
+      ],
+      "formula": "home_avg_conceded_home * home_cv_scored_home * away_overall_cv_total",
+      "degree": 3
+    },
+    "poly_home_ove_away_ove_away_avg": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_overall_avg_conceded",
+        "away_overall_avg_scored",
+        "away_avg_conceded_away"
+      ],
+      "formula": "home_overall_avg_conceded * away_overall_avg_scored * away_avg_conceded_away",
+      "degree": 3
+    },
+    "poly_home_cv__home_avg_away_cv_": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_cv_total_home",
+        "home_avg_conceded_home",
+        "away_cv_scored_away"
+      ],
+      "formula": "home_cv_total_home * home_avg_conceded_home * away_cv_scored_away",
+      "degree": 3
+    },
+    "poly_away_avg_home_cv_": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "away_avg_scored_away",
+        "home_cv_total_home"
+      ],
+      "formula": "away_avg_scored_away * home_cv_total_home",
+      "degree": 2
+    },
+    "poly_away_ove_away_avg": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "away_overall_avg_conceded",
+        "away_avg_scored_away"
+      ],
+      "formula": "away_overall_avg_conceded * away_avg_scored_away",
+      "degree": 2
+    },
+    "poly_home_ove_away_cv__home_avg": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_overall_avg_scored",
+        "away_cv_scored_away",
+        "home_avg_conceded_home"
+      ],
+      "formula": "home_overall_avg_scored * away_cv_scored_away * home_avg_conceded_home",
+      "degree": 3
+    },
+    "poly_h2h_avg__home_cv__home_ove": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "h2h_avg_total_goals",
+        "home_cv_total_home",
+        "home_overall_avg_scored"
+      ],
+      "formula": "h2h_avg_total_goals * home_cv_total_home * home_overall_avg_scored",
+      "degree": 3
+    },
+    "poly_home_avg_home_cv_": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_avg_conceded_home",
+        "home_cv_scored_home"
+      ],
+      "formula": "home_avg_conceded_home * home_cv_scored_home",
+      "degree": 2
+    },
+    "poly_away_ove_home_avg_away_avg": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "away_overall_cv_total",
+        "home_avg_conceded_home",
+        "away_avg_conceded_away"
+      ],
+      "formula": "away_overall_cv_total * home_avg_conceded_home * away_avg_conceded_away",
+      "degree": 3
+    },
+    "poly_home_cv__away_cv_": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_cv_total_home",
+        "away_cv_scored_away"
+      ],
+      "formula": "home_cv_total_home * away_cv_scored_away",
+      "degree": 2
+    },
+    "poly_away_cv__home_ove": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "away_cv_scored_away",
+        "home_overall_avg_conceded"
+      ],
+      "formula": "away_cv_scored_away * home_overall_avg_conceded",
+      "degree": 2
+    },
+    "poly_home_avg_away_cv_": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_avg_conceded_home",
+        "away_cv_conceded_away"
+      ],
+      "formula": "home_avg_conceded_home * away_cv_conceded_away",
+      "degree": 2
+    },
+    "poly_h2h_avg__home_cv__away_cv_": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "h2h_avg_total_goals",
+        "home_cv_total_home",
+        "away_cv_scored_away"
+      ],
+      "formula": "h2h_avg_total_goals * home_cv_total_home * away_cv_scored_away",
+      "degree": 3
+    },
+    "poly_home_cv__away_avg_home_cv_": {
+      "type": "polynomial",
+      "operation": "product",
+      "operands": [
+        "home_cv_total_home",
+        "away_avg_scored_away",
+        "home_cv_scored_home"
+      ],
+      "formula": "home_cv_total_home * away_avg_scored_away * home_cv_scored_home",
+      "degree": 3
+    }
+  },
+  "selection": null,
+  "automl": {
+    "selected_features": [
+      "poly_away_ove_home_cv__home_ove",
+      "awaycvtotalaway_max_homeoverallcvto",
+      "awaycvconcededa_divide_h2havgtotalgoal",
+      "poly_home_ove_home_ove",
+      "poly_home_ove_away_ove_away_avg",
+      "interaction_multiply_33",
+      "homeavgconceded_add_h2havgtotalgoal",
+      "homecvconcededh_multiply_awayoverallcvto"
+    ],
+    "best_r2": 0.03844193957436226,
+    "best_config": {
+      "seed": 28708,
+      "features_generated": 200,
+      "features_selected": 8,
+      "selection_method": "importance",
+      "model_type": "GradientBoosting",
+      "model_params": {
+        "n_estimators": 100,
+        "max_depth": 3,
+        "learning_rate": 0.1,
+        "min_samples_leaf": 5,
+        "random_state": 42
+      }
+    }
+  }
+}
